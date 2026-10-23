@@ -30,6 +30,8 @@ realtime traffic are tool arguments, rather than environment variables.
 ## Environment
 
 Copy `env.example` to `.env` if desired. All settings are optional.
+When installing the example Quadlet, place that file at
+`~/.config/waze-mcp/.env`, as referenced by its `EnvironmentFile` setting.
 
 | Variable | Default | Values |
 |---|---|---|

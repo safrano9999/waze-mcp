@@ -8,11 +8,12 @@ Image=ghcr.io/safrano9999/safrano9999-mcp-waze:latest
 Pull=never
 ContainerName=waze-mcp
 Network=core
-EnvironmentFile=-%h/.config/waze-mcp/.env
+EnvironmentFile=%h/.config/waze-mcp/.env
 NoNewPrivileges=true
 
 [Service]
 Restart=on-failure
+RestartSec=5
 TimeoutStartSec=90
 
 [Install]
