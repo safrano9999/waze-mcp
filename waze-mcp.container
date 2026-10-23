@@ -1,0 +1,19 @@
+[Unit]
+Description=Waze MCP Streamable HTTP
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/safrano9999/safrano9999-mcp-waze:latest
+Pull=never
+ContainerName=waze-mcp
+Network=rafael
+EnvironmentFile=-%h/.config/waze-mcp/.env
+NoNewPrivileges=true
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=90
+
+[Install]
+WantedBy=default.target
