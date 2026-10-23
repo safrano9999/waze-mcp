@@ -1,8 +1,12 @@
 # Waze MCP over HTTP
 
-[Huftierchen/waze-mcp](https://github.com/Huftierchen/waze-mcp) wrapped with
-Supergateway 4.1.0 for MCP Streamable HTTP. The Waze server runs unchanged over
-stdio behind the gateway. Node.js 26.12.1 supplies the runtime.
+[Our Waze fork](https://github.com/safrano9999/waze-mcp-upstream), based on
+[Huftierchen/waze-mcp](https://github.com/Huftierchen/waze-mcp), wrapped with
+Supergateway 4.1.0 for MCP Streamable HTTP. The runtime base is the original
+`supercorp/supergateway` image, with Node.js 26.12.1 and Python 3.15.1.
+The fork handles Waze HTTP 403 responses through fresh `curl_cffi` Chrome
+sessions and uses the current address-search endpoint. The image recipe
+contains no inline Waze source patches.
 
 ## Connection
 
@@ -51,8 +55,8 @@ Workflow and Containerfile sources live in
 `safrano9999/SCRIPTS/githubactions/waze-mcp/`; `.github/` copies are generated
 using `python3 githubactions/sync.py waze-mcp` from SCRIPTS.
 
-The upstream revision is pinned to
-`fa0dbc8154ce0a4b7d444e6d73c18c69d3c37aa7` and its archive is checksum verified.
-The original package manifest and a dependency lockfile are kept in `upstream/`.
-Smoke tests verify MCP initialization and all three tool schemas without making
-live Waze requests.
+The fork revision is pinned to
+`f578278c16892f39b7c46e2042c75f4fcdda7bc0` and its archive is checksum verified.
+Dependency locks, fallback code and regression checks live in the fork.
+The image build runs its regression checks; smoke tests verify MCP initialization
+and all three tool schemas without making live Waze requests.
