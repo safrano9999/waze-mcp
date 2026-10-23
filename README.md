@@ -8,7 +8,8 @@ stdio behind the gateway. Node.js 26.12.1 supplies the runtime.
 
 Inside the same Podman network, use `http://waze-mcp:8000/mcp`.
 The health endpoint is `http://waze-mcp:8000/healthz`.
-The example Quadlet uses the `rafael` network without publishing a host port.
+The example Quadlet uses the `core` network without publishing a host port,
+so LiteLLM can reach it directly.
 Port 8000 and the `/mcp` path are fixed inside the container.
 
 Each MCP session has its own upstream process. Idle sessions expire after

@@ -7,7 +7,7 @@ Wants=network-online.target
 Image=ghcr.io/safrano9999/safrano9999-mcp-waze:latest
 Pull=never
 ContainerName=waze-mcp
-Network=rafael
+Network=core
 EnvironmentFile=-%h/.config/waze-mcp/.env
 NoNewPrivileges=true
 
